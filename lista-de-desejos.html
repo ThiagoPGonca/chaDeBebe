@@ -5,69 +5,50 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Minha Lista de Desejos</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --cream: #faf6f1;
-      --warm-brown: #3d2b1f;
-      --blush: #e8c5a0;
-      --accent: #c0392b;
-      --muted: #8a7060;
-      --border: #e4d5c5;
-      --green: #1e8449;
-      --green-bg: #eafaf1;
+      --bg-main: #f8fafc;
+      --text-main: #0f172a;
+      --warm-brown: #002d62; /* Azul Marinho Profundo */
+      --blush: #0091ff; /* Azul Fluido / Destaque */
+      --muted: #64748b; /* Cinza azulado para textos secundários */
+      --border: #e2e8f0; /* Linhas finas e limpas */
+      --green: #10b981;
+      --green-bg: #ecfdf5;
     }
     * { box-sizing: border-box; }
     body {
-      background-color: var(--cream);
+      background-color: var(--bg-main);
       font-family: 'DM Sans', sans-serif;
-      color: var(--warm-brown);
+      color: var(--text-main);
       min-height: 100vh;
-    }
-    body::before {
-      content: '';
-      position: fixed;
-      inset: 0;
-      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-      pointer-events: none;
-      z-index: 0;
-      opacity: 0.6;
     }
     .playfair { font-family: 'Playfair Display', serif; }
 
     header {
-      background: linear-gradient(135deg, var(--warm-brown) 0%, #5a3e30 100%);
+      background: var(--warm-brown);
       position: relative;
-      overflow: hidden;
-    }
-    header::after {
-      content: '';
-      position: absolute;
-      bottom: -2px;
-      left: 0; right: 0;
-      height: 40px;
-      background: var(--cream);
-      clip-path: ellipse(55% 100% at 50% 100%);
     }
     .search-wrapper input {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
       color: #fff;
       transition: all 0.3s;
     }
-    .search-wrapper input::placeholder { color: rgba(255,255,255,0.55); }
+    .search-wrapper input::placeholder { color: rgba(255, 255, 255, 0.5); }
     .search-wrapper input:focus {
-      background: rgba(255,255,255,0.2);
+      background: rgba(255, 255, 255, 0.15);
       border-color: var(--blush);
       outline: none;
-      box-shadow: 0 0 0 3px rgba(232,197,160,0.25);
+      box-shadow: 0 0 0 3px rgba(0, 145, 255, 0.3);
     }
     .chip {
-      border: 1.5px solid var(--border);
+      border: 1px solid var(--border);
       background: white;
       color: var(--muted);
       border-radius: 999px;
-      padding: 5px 16px;
+      padding: 6px 18px;
       font-size: 0.8rem;
       cursor: pointer;
       transition: all 0.2s;
@@ -81,99 +62,69 @@
     .table-container {
       background: white;
       border-radius: 16px;
-      box-shadow: 0 4px 40px rgba(61,43,31,0.08);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
       overflow: hidden;
       border: 1px solid var(--border);
     }
     .tbl-header {
-      background: linear-gradient(90deg, #f5ede3 0%, #faf3eb 100%);
-      border-bottom: 2px solid var(--border);
+      background: #f8fafc;
+      border-bottom: 1px solid var(--border);
     }
     .tbl-header th {
       font-family: 'DM Sans', sans-serif;
-      font-weight: 500;
-      font-size: 0.72rem;
-      letter-spacing: 0.08em;
+      font-weight: 600;
+      font-size: 0.75rem;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
       color: var(--muted);
-      padding: 14px 18px;
+      padding: 16px 20px;
       white-space: nowrap;
       cursor: pointer;
       user-select: none;
       transition: color 0.2s;
-      position: relative;
     }
     .tbl-header th:hover { color: var(--warm-brown); }
-    .tbl-header th.sorted { color: var(--accent); }
+    .tbl-header th.sorted { color: var(--blush); }
     .sort-icon { font-size: 0.65rem; opacity: 0.6; }
+    
     tbody tr {
-      border-bottom: 1px solid #f5ede3;
-      transition: background 0.18s;
-      animation: fadeRow 0.4s ease both;
+      border-bottom: 1px solid var(--border);
+      transition: background 0.15s;
     }
     tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: #fdf7f2; }
-    tbody td { padding: 12px 18px; vertical-align: middle; }
-    @keyframes fadeRow {
-      from { opacity: 0; transform: translateY(8px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
+    tbody tr:hover { background: #fdfefe; }
+    tbody td { padding: 20px; vertical-align: middle; }
+    
     .product-thumb {
-      width: 44px; height: 44px;
-      border-radius: 10px;
-      background: var(--cream);
+      width: 88px;
+      height: 88px;
+      border-radius: 12px;
+      background: #f1f5f9;
       border: 1px solid var(--border);
-      font-size: 1.35rem;
+      font-size: 2rem;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      overflow: hidden;
     }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      border-radius: 999px;
-      padding: 3px 10px;
-      font-size: 0.72rem;
-      font-weight: 500;
-      white-space: nowrap;
+    .product-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
     }
-    .badge-high   { background: #fdecea; color: #c0392b; }
-    .badge-medium { background: #fef3e2; color: #d68910; }
-    .badge-low    { background: #eafaf1; color: #1e8449; }
-    .status-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
-    .dot-available   { background: #27ae60; box-shadow: 0 0 0 3px #d4edda; }
-    .dot-limited     { background: #e67e22; box-shadow: 0 0 0 3px #fdebd0; }
-    .dot-unavailable { background: #95a5a6; box-shadow: 0 0 0 3px #eaecee; }
-    .price-cell {
-      font-family: 'Playfair Display', serif;
-      font-size: 0.98rem;
-      color: var(--warm-brown);
-      font-weight: 700;
-    }
-    .price-old { font-size: 0.76rem; color: var(--muted); text-decoration: line-through; }
-    .discount-tag {
-      background: var(--accent);
-      color: white;
-      font-size: 0.66rem;
-      font-weight: 600;
-      border-radius: 4px;
-      padding: 2px 6px;
-      margin-left: 4px;
-      vertical-align: middle;
-    }
+    
     .row-arrow {
-      width: 30px; height: 30px;
+      width: 36px; height: 36px;
       border-radius: 50%;
-      background: var(--cream);
+      background: #f1f5f9;
       border: 1px solid var(--border);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       transition: all 0.2s;
       color: var(--muted);
-      font-size: 0.85rem;
+      font-size: 1rem;
       cursor: pointer;
     }
     .row-arrow:hover {
@@ -187,8 +138,8 @@
       font-size: 0.78rem;
       color: var(--muted);
       border-top: 1px solid var(--border);
-      padding: 14px 20px;
-      background: #fdfaf7;
+      padding: 16px 20px;
+      background: #f8fafc;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -198,33 +149,36 @@
     @media (max-width: 768px) {
       .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
       .hide-mobile { display: none !important; }
+      tbody td { padding: 14px 16px; }
+      .product-thumb { width: 64px; height: 64px; font-size: 1.5rem; }
     }
 
     /* ── QUANTITY CELL ── */
-    .qty-cell { min-width: 148px; }
+    .qty-cell { min-width: 160px; }
     .qty-wrap {
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
     .qty-row {
       display: flex;
       align-items: center;
-      gap: 6px;
-      font-size: 0.78rem;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.8rem;
     }
-    .qty-label { color: var(--muted); width: 68px; flex-shrink: 0; }
-    /* stepper */
+    .qty-label { color: var(--muted); font-weight: 500; }
+    
     .stepper {
       display: inline-flex;
       align-items: center;
-      border: 1.5px solid var(--border);
-      border-radius: 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
       overflow: hidden;
-      background: white;
+      background: #f8fafc;
     }
     .stepper button {
-      width: 26px; height: 26px;
+      width: 28px; height: 28px;
       border: none;
       background: transparent;
       color: var(--muted);
@@ -233,55 +187,51 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: background 0.15s, color 0.15s;
-      flex-shrink: 0;
-      line-height: 1;
+      transition: background 0.15s;
     }
-    .stepper button:hover { background: var(--cream); color: var(--warm-brown); }
+    .stepper button:hover { background: #e2e8f0; color: var(--text-main); }
     .stepper input {
-      width: 32px;
+      width: 34px;
       text-align: center;
       border: none;
       border-left: 1px solid var(--border);
       border-right: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.85rem;
       font-family: 'DM Sans', sans-serif;
-      color: var(--warm-brown);
+      color: var(--text-main);
       font-weight: 600;
       padding: 0;
-      height: 26px;
+      height: 28px;
       background: white;
       outline: none;
     }
     .stepper input::-webkit-inner-spin-button,
     .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; }
-    /* progress bar */
+    
     .qty-progress-track {
-      height: 5px;
-      background: #f0e8df;
+      height: 4px;
+      background: #f1f5f9;
       border-radius: 999px;
       overflow: hidden;
-      margin-top: 3px;
+      margin-top: 2px;
     }
     .qty-progress-fill {
       height: 100%;
       border-radius: 999px;
-      transition: width 0.4s cubic-bezier(.34,1.2,.64,1), background 0.3s;
+      transition: width 0.4s ease;
     }
-    /* complete row tint */
-    tr.row-complete { background: #f6fdf8 !important; }
-    tr.row-complete:hover { background: #eefaf3 !important; }
+    
+    tr.row-complete { background: #f8fafc; opacity: 0.85; }
     .complete-check {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
       color: var(--green);
       font-weight: 600;
       background: var(--green-bg);
-      border-radius: 999px;
+      border-radius: 6px;
       padding: 2px 8px;
-      margin-top: 2px;
     }
 
     /* ── TOAST ── */
@@ -290,16 +240,14 @@
       bottom: 30px;
       left: 50%;
       transform: translateX(-50%) translateY(100px);
-      background: var(--warm-brown);
+      background: var(--text-main);
       color: white;
       padding: 12px 24px;
-      border-radius: 999px;
+      border-radius: 12px;
       font-size: 0.85rem;
-      font-family: 'DM Sans', sans-serif;
       z-index: 9999;
-      transition: transform 0.35s cubic-bezier(.34,1.56,.64,1);
+      transition: transform 0.3s ease;
       pointer-events: none;
-      white-space: nowrap;
     }
     #toast.show { transform: translateX(-50%) translateY(0); }
 
@@ -307,19 +255,19 @@
     .summary-card {
       background: white;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px 20px;
-      margin-bottom: 20px;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 24px;
       flex-wrap: wrap;
-      box-shadow: 0 2px 16px rgba(61,43,31,0.06);
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
     }
     .summary-stat { text-align: center; }
     .summary-stat .val {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 1.6rem;
       font-weight: 700;
       color: var(--warm-brown);
       line-height: 1;
@@ -328,8 +276,9 @@
       font-size: 0.7rem;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      margin-top: 3px;
+      key-spacing: 0.05em;
+      margin-top: 4px;
+      font-weight: 500;
     }
     .summary-divider { width: 1px; height: 36px; background: var(--border); flex-shrink: 0; }
     .summary-bar-wrap { flex: 1; min-width: 180px; }
@@ -339,46 +288,43 @@
       font-size: 0.75rem;
       color: var(--muted);
       margin-bottom: 6px;
+      font-weight: 500;
     }
     .summary-bar-track {
-      height: 10px;
-      background: #f0e8df;
+      height: 8px;
+      background: #f1f5f9;
       border-radius: 999px;
       overflow: hidden;
     }
     .summary-bar-fill {
       height: 100%;
       border-radius: 999px;
-      background: linear-gradient(90deg, #27ae60, #2ecc71);
-      transition: width 0.6s cubic-bezier(.34,1.2,.64,1);
+      background: var(--blush);
+      transition: width 0.5s ease;
     }
   </style>
 </head>
 <body>
 
-<!-- TOAST -->
 <div id="toast">🔗 Abrindo loja...</div>
 
-<!-- HEADER -->
-<header class="px-6 pt-14 pb-16 text-center relative z-10">
-  <p style="color:var(--blush);letter-spacing:0.2em;font-size:0.72rem;text-transform:uppercase;margin-bottom:10px;">✦ Curadoria Especial ✦</p>
+<header class="px-6 pt-16 pb-20 text-center relative z-10">
+  <p style="color:rgba(255,255,255,0.6);letter-spacing:0.15em;font-size:0.75rem;text-transform:uppercase;margin-bottom:12px;font-weight:500;">✦ Curadoria Especial ✦</p>
   <h1 class="playfair text-4xl md:text-5xl font-bold text-white leading-tight mb-2">
     Minha Lista de Desejos
   </h1>
-  <p class="text-sm md:text-base mt-3 mb-8" style="color:rgba(255,255,255,0.6);">
+  <p class="text-sm mt-3 mb-8" style="color:rgba(255,255,255,0.65);">
     Clique na seta para visitar a loja · Registre quantidades desejadas e já compradas ✨
   </p>
   <div class="search-wrapper max-w-md mx-auto relative">
-    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white opacity-50">🔍</span>
+    <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white opacity-40">🔍</span>
     <input id="searchInput" type="text" placeholder="Buscar produto, categoria..."
-      class="w-full pl-10 pr-4 py-3 rounded-xl text-sm" oninput="filterAndRender()" />
+      class="w-full pl-11 pr-4 py-3 rounded-xl text-sm" oninput="filterAndRender()" />
   </div>
 </header>
 
-<!-- MAIN -->
-<main class="max-w-6xl mx-auto px-4 pb-20 -mt-4 relative z-10">
+<main class="max-w-6xl mx-auto px-4 pb-20 -mt-8 relative z-10">
 
-  <!-- Progress summary card -->
   <div class="summary-card" id="summaryCard">
     <div class="summary-stat">
       <div class="val" id="sumTotal">0</div>
@@ -411,104 +357,101 @@
     </div>
   </div>
 
-  <!-- Filter chips -->
-  <div class="flex flex-wrap items-center gap-3 mb-5">
-    <div class="flex flex-wrap gap-2" id="chips">
-      <button class="chip active" onclick="setCategory('Todos', this)">Todos</button>
-      <button class="chip" onclick="setCategory('Eletrônicos', this)">Eletrônicos</button>
-      <button class="chip" onclick="setCategory('Moda', this)">Moda</button>
-      <button class="chip" onclick="setCategory('Casa & Deco', this)">Casa & Deco</button>
-      <button class="chip" onclick="setCategory('Livros', this)">Livros</button>
-      <button class="chip" onclick="setCategory('Esporte', this)">Esporte</button>
-      <button class="chip" onclick="setCategory('Beleza', this)">Beleza</button>
-    </div>
-    <div class="ml-auto text-sm" style="color:var(--muted)">
-      <span id="itemCount">0</span> itens
+  <div class="flex justify-end mb-4">
+    <div class="text-sm font-medium" style="color:var(--muted)">
+      <span id="itemCount">0</span> itens encontrados
     </div>
   </div>
 
-  <!-- Table -->
   <div class="table-container">
     <div class="table-scroll">
-      <table class="w-full" style="min-width:760px; border-collapse:collapse;">
+      <table class="w-full" style="min-width:480px; border-collapse:collapse;">
         <thead class="tbl-header">
           <tr>
-            <th onclick="sortBy('name')"     class="text-left"   id="th-name">Produto <span class="sort-icon">↕</span></th>
-            <th onclick="sortBy('category')" class="text-left hide-mobile" id="th-category">Categoria <span class="sort-icon">↕</span></th>
-            <th onclick="sortBy('price')"    class="text-right"  id="th-price">Preço <span class="sort-icon">↕</span></th>
-            <th class="text-center"          style="cursor:default;">Quantidades</th>
-            <th onclick="sortBy('priority')" class="text-center hide-mobile" id="th-priority">Prioridade <span class="sort-icon">↕</span></th>
-            <th class="text-center hide-mobile" style="cursor:default;">Status</th>
-            <th class="text-center"          style="cursor:default;">Loja</th>
+            <th onclick="sortBy('name')" class="text-left" id="th-name">Produto <span class="sort-icon">↕</span></th>
+            <th class="text-center" style="cursor:default;">Quantidades</th>
+            <th class="text-center" style="cursor:default;">Loja</th>
           </tr>
         </thead>
         <tbody id="tableBody"></tbody>
       </table>
     </div>
     <div class="footer-note">
-      <span>💡 Use os contadores para registrar quantidades desejadas e já compradas</span>
+      <span class="font-medium">💡 Use os contadores para registrar as quantidades</span>
       <span id="lastUpdated" style="color:var(--muted)">Última atualização: hoje</span>
     </div>
+  </div>
+
+  <div id="pagination" class="flex items-center justify-center gap-3 mt-6" style="color:var(--muted);font-size:0.85rem;">
+    <button id="prevPageBtn" onclick="goToPage(currentPage - 1)" class="chip">← Anterior</button>
+    <span id="pageInfo" class="font-medium">Página 1 de 1</span>
+    <button id="nextPageBtn" onclick="goToPage(currentPage + 1)" class="chip">Próxima →</button>
   </div>
 </main>
 
 <script>
-// ============================================================
-// LISTA DE DESEJOS — edite os itens abaixo
-// ============================================================
-const wishlist = [
-  { id:1,  emoji:'📷', name:'Sony ZV-E10 II',           description:'Câmera mirrorless vlog 4K',        category:'Eletrônicos', price:4899.00, oldPrice:5499.00, priority:'high',   status:'available',   store:'Amazon',        url:'https://www.amazon.com.br',           notes:'Cor: Preta' },
-  { id:2,  emoji:'🎧', name:'Sony WH-1000XM5',          description:'Fone noise-cancelling premium',    category:'Eletrônicos', price:1799.00, oldPrice:null,    priority:'high',   status:'available',   store:'Magazine Luiza',url:'https://www.magazineluiza.com.br',    notes:'' },
-  { id:3,  emoji:'👟', name:'Nike Air Max 270',          description:'Tênis lifestyle masculino',        category:'Moda',        price:799.99,  oldPrice:999.99,  priority:'medium', status:'limited',     store:'Nike',          url:'https://www.nike.com.br',             notes:'Tamanho 42 – Branco/Preto' },
-  { id:4,  emoji:'📚', name:'Sapiens – Yuval Harari',   description:'Uma breve história da humanidade', category:'Livros',      price:59.90,   oldPrice:null,    priority:'low',    status:'available',   store:'Saraiva',       url:'https://www.saraiva.com.br',          notes:'Edição de bolso' },
-  { id:5,  emoji:'🪑', name:'Cadeira Gamer DXRacer',    description:'Cadeira ergonômica racing',        category:'Casa & Deco', price:2299.00, oldPrice:2799.00, priority:'medium', status:'available',   store:'Mercado Livre', url:'https://www.mercadolivre.com.br',     notes:'Cor: Preta/Vermelha' },
-  { id:6,  emoji:'🧴', name:'Kit La Roche-Posay',       description:'Rotina skincare facial completa',  category:'Beleza',      price:349.00,  oldPrice:null,    priority:'low',    status:'available',   store:'Beleza na Web', url:'https://www.belezanaweb.com.br',      notes:'Pele mista' },
-  { id:7,  emoji:'⌚', name:'Apple Watch Series 10',    description:'Smartwatch com GPS e saúde',       category:'Eletrônicos', price:3999.00, oldPrice:4499.00, priority:'high',   status:'available',   store:'Apple Store',   url:'https://www.apple.com/br',            notes:'44mm, Midnight' },
-  { id:8,  emoji:'🏋️',name:'Haltere Ajustável Bowflex', description:'Par 2–24 kg com encaixe rápido',  category:'Esporte',     price:1499.00, oldPrice:null,    priority:'medium', status:'limited',     store:'Decathlon',     url:'https://www.decathlon.com.br',        notes:'' },
-  { id:9,  emoji:'🖥️',name:'Monitor LG 27" 4K',        description:'IPS, HDR400, USB-C',              category:'Eletrônicos', price:2799.00, oldPrice:3299.00, priority:'medium', status:'available',   store:'Kabum',         url:'https://www.kabum.com.br',            notes:'' },
-  { id:10, emoji:'👜', name:'Mochila Fjällräven Kånken', description:'Mochila lifestyle clássica',      category:'Moda',        price:699.00,  oldPrice:null,    priority:'low',    status:'unavailable', store:'Dafiti',        url:'https://www.dafiti.com.br',           notes:'Cor: Dusty Rose' },
-  { id:11, emoji:'💡', name:'Lâmpada Govee RGBIC',      description:'Tira LED smart 5m WiFi',          category:'Casa & Deco', price:219.00,  oldPrice:299.00,  priority:'low',    status:'available',   store:'AliExpress',    url:'https://pt.aliexpress.com',           notes:'2 unidades' },
-  { id:12, emoji:'🧘', name:'Tapete Yoga Manduka PRO',  description:'PVC premium 6mm, aderência sup.', category:'Esporte',     price:849.00,  oldPrice:null,    priority:'medium', status:'available',   store:'Netshoes',      url:'https://www.netshoes.com.br',         notes:'Cor: Lilac' },
-];
+let wishlist    = [];
+let currentSort = { key: null, dir: 1 };
+let searchTerm  = '';
 
-// ── STATE ──────────────────────────────────────────────────
-let currentCategory = 'Todos';
-let currentSort     = { key: null, dir: 1 };
-let searchTerm      = '';
+let currentPage = 1;
+let totalPages  = 1;
+const PAGE_SIZE = 12;
 
-// quantity state: { [id]: { desired: number, bought: number } }
-const STORAGE_KEY = 'wishlist_qty_v1';
-function loadQty() {
-  try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch { return {}; }
-}
-function saveQty(q) {
-  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(q)); } catch {}
-}
-let qty = loadQty();
-
-function getQty(id) {
-  return qty[id] || { desired: 1, bought: 0 };
+async function apiGet(path) {
+  const res = await fetch(path);
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
 }
 
-// ── HELPERS ────────────────────────────────────────────────
-const priorityOrder = { high: 0, medium: 1, low: 2 };
-const statusLabel = {
-  available:   { label: 'Disponível',       cls: 'dot-available' },
-  limited:     { label: 'Últimas unidades', cls: 'dot-limited' },
-  unavailable: { label: 'Indisponível',     cls: 'dot-unavailable' },
-};
-const priorityLabel = {
-  high:   { label: 'Alta',  cls: 'badge-high' },
-  medium: { label: 'Média', cls: 'badge-medium' },
-  low:    { label: 'Baixa', cls: 'badge-low' },
-};
-
-function setCategory(cat, btn) {
-  currentCategory = cat;
-  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
-  btn.classList.add('active');
-  filterAndRender();
+async function apiPatch(path, body) {
+  const res = await fetch(path, {
+    method: 'PATCH',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
 }
+
+async function loadItems(page = 1) {
+  try {
+    document.getElementById('tableBody').innerHTML = `<tr><td colspan="3">
+      <div class="empty-state">
+        <div style="font-size:2rem;margin-bottom:12px;">⏳</div>
+        <p style="font-size:0.95rem;font-weight:500;">Carregando itens...</p>
+      </div></td></tr>`;
+
+    const data = await apiGet(`/api/items?page=${page}&limit=${PAGE_SIZE}`);
+    wishlist    = data.items;
+    currentPage = data.page;
+    totalPages  = data.totalPages;
+
+    filterAndRender();
+    renderPagination();
+  } catch (err) {
+    console.error('Erro ao carregar itens:', err);
+    document.getElementById('tableBody').innerHTML = `<tr><td colspan="3">
+      <div class="empty-state">
+        <div style="font-size:2rem;margin-bottom:12px;">⚠️</div>
+        <p style="font-size:0.95rem;font-weight:500;">Erro ao carregar itens da lista</p>
+      </div></td></tr>`;
+  }
+}
+
+function goToPage(page) {
+  if (page < 1 || page > totalPages || page === currentPage) return;
+  loadItems(page);
+}
+
+function renderPagination() {
+  document.getElementById('pageInfo').textContent = `Página ${currentPage} de ${totalPages}`;
+  document.getElementById('prevPageBtn').disabled = currentPage <= 1;
+  document.getElementById('nextPageBtn').disabled = currentPage >= totalPages;
+  document.getElementById('prevPageBtn').style.opacity = currentPage <= 1 ? 0.4 : 1;
+  document.getElementById('nextPageBtn').style.opacity = currentPage >= totalPages ? 0.4 : 1;
+}
+
 function sortBy(key) {
   currentSort.key === key ? (currentSort.dir *= -1) : (currentSort.key = key, currentSort.dir = 1);
   document.querySelectorAll('.tbl-header th').forEach(t => t.classList.remove('sorted'));
@@ -520,219 +463,210 @@ function sortBy(key) {
 function filterAndRender() {
   searchTerm = document.getElementById('searchInput').value.toLowerCase();
   let items = wishlist.filter(item => {
-    const matchCat    = currentCategory === 'Todos' || item.category === currentCategory;
-    const matchSearch = [item.name, item.category, item.description, item.store]
-      .some(s => s.toLowerCase().includes(searchTerm));
-    return matchCat && matchSearch;
+    const name = (item.detailedNomenclature || '').toLowerCase();
+    return name.includes(searchTerm);
   });
-  if (currentSort.key) {
-    items.sort((a, b) => {
-      let va = a[currentSort.key], vb = b[currentSort.key];
-      if (currentSort.key === 'priority') { va = priorityOrder[va]; vb = priorityOrder[vb]; }
-      return (typeof va === 'string' ? va.localeCompare(vb,'pt') : va - vb) * currentSort.dir;
-    });
+  if (currentSort.key === 'name') {
+    items.sort((a, b) =>
+      (a.detailedNomenclature || '').localeCompare(b.detailedNomenclature || '', 'pt') * currentSort.dir
+    );
   }
   document.getElementById('itemCount').textContent = items.length;
   renderTable(items);
   updateSummary();
 }
 
-// ── QUANTITY CONTROLS (stepper) ────────────────────────────
+function getItemById(id) {
+  return wishlist.find(i => i._id === id || i.id === id);
+}
+
+async function persistQty(id, wishedQuantity, boughtQuantity) {
+  const body = {};
+  if (wishedQuantity  !== undefined) body.wishedQuantity  = wishedQuantity;
+  if (boughtQuantity  !== undefined) body.boughtQuantity  = boughtQuantity;
+  try {
+    await apiPatch(`/api/items/${id}`, body);
+  } catch (err) {
+    console.error('Erro ao salvar quantidade:', err);
+    showToast('⚠️ Erro ao salvar');
+  }
+}
+
 function changeQty(id, field, delta) {
-  const q = getQty(id);
-  q[field] = Math.max(0, (q[field] || 0) + delta);
-  if (field === 'desired' && q.bought > q[field]) q.bought = q[field];
-  qty[id] = q;
-  saveQty(qty);
+  const item = getItemById(id);
+  if (!item) return;
+  if (field === 'desired') {
+    const newVal = Math.max(0, (item.wishedQuantity || 1) + delta);
+    item.wishedQuantity = newVal;
+    if ((item.boughtQuantity || 0) > newVal) {
+      item.boughtQuantity = newVal;
+      persistQty(id, newVal, newVal);
+    } else {
+      persistQty(id, newVal, undefined);
+    }
+  } else {
+    const max    = item.wishedQuantity || 1;
+    const newVal = Math.min(Math.max(0, (item.boughtQuantity || 0) + delta), max);
+    item.boughtQuantity = newVal;
+    persistQty(id, undefined, newVal);
+  }
   refreshRow(id);
   updateSummary();
 }
 
 function inputQty(id, field, val) {
-  const q  = getQty(id);
-  let num   = parseInt(val, 10);
+  const item = getItemById(id);
+  if (!item) return;
+  let num = parseInt(val, 10);
   if (isNaN(num) || num < 0) num = 0;
-  q[field] = num;
-  if (field === 'desired' && q.bought > q.desired) q.bought = q.desired;
-  qty[id] = q;
-  saveQty(qty);
-  // Update sibling input if needed (bought capped to desired)
-  const boughtInput = document.getElementById(`bought-${id}`);
-  if (boughtInput) boughtInput.value = q.bought;
+  if (field === 'desired') {
+    item.wishedQuantity = num;
+    if ((item.boughtQuantity || 0) > num) {
+      item.boughtQuantity = num;
+      const bi = document.getElementById(`bought-${id}`);
+      if (bi) bi.value = num;
+      persistQty(id, num, num);
+    } else {
+      persistQty(id, num, undefined);
+    }
+  } else {
+    item.boughtQuantity = Math.min(num, item.wishedQuantity || 1);
+    persistQty(id, undefined, item.boughtQuantity);
+  }
   refreshRow(id);
   updateSummary();
 }
 
 function refreshRow(id) {
-  const q = getQty(id);
-  const desired = Math.max(q.desired, 1);
-  const bought  = Math.min(q.bought, desired);
-  const pct     = Math.round((bought / desired) * 100);
+  const item = getItemById(id);
+  if (!item) return;
+  const desired    = Math.max(item.wishedQuantity || 1, 1);
+  const bought     = Math.min(item.boughtQuantity || 0, desired);
+  const pct        = Math.round((bought / desired) * 100);
   const isComplete = bought >= desired;
 
-  // progress bar
   const bar = document.getElementById(`bar-${id}`);
   if (bar) {
     bar.style.width = pct + '%';
-    bar.style.background = isComplete
-      ? 'linear-gradient(90deg,#27ae60,#2ecc71)'
-      : pct >= 50
-        ? 'linear-gradient(90deg,#e67e22,#f39c12)'
-        : 'linear-gradient(90deg,#c0392b,#e74c3c)';
+    bar.style.background = isComplete ? 'var(--green)' : 'var(--blush)';
   }
-  // pct label
   const pctLabel = document.getElementById(`pct-${id}`);
   if (pctLabel) pctLabel.textContent = pct + '%';
-  // complete badge
   const badge = document.getElementById(`complete-${id}`);
   if (badge) badge.style.display = isComplete ? 'inline-flex' : 'none';
-  // row tint
   const row = document.getElementById(`row-${id}`);
-  if (row) {
-    row.classList.toggle('row-complete', isComplete);
-  }
-  // sync inputs
+  if (row) row.classList.toggle('row-complete', isComplete);
   const di = document.getElementById(`desired-${id}`);
   const bi = document.getElementById(`bought-${id}`);
-  if (di) di.value = q.desired;
-  if (bi) bi.value = q.bought;
+  if (di) di.value = item.wishedQuantity || 1;
+  if (bi) bi.value = item.boughtQuantity || 0;
 }
 
 function updateSummary() {
-  const total    = wishlist.length;
+  const total = wishlist.length;
   let desired = 0, bought = 0, complete = 0;
   wishlist.forEach(item => {
-    const q = getQty(item.id);
-    desired  += q.desired || 1;
-    bought   += Math.min(q.bought || 0, q.desired || 1);
-    if ((q.bought || 0) >= (q.desired || 1)) complete++;
+    const d = item.wishedQuantity || 1;
+    const b = Math.min(item.boughtQuantity || 0, d);
+    desired  += d;
+    bought   += b;
+    if (b >= d) complete++;
   });
   const pct = desired > 0 ? Math.round((bought / desired) * 100) : 0;
-  document.getElementById('sumTotal').textContent   = total;
-  document.getElementById('sumDesired').textContent = desired;
-  document.getElementById('sumBought').textContent  = bought;
-  document.getElementById('sumComplete').textContent= complete;
-  document.getElementById('sumPct').textContent     = pct + '%';
-  document.getElementById('sumBar').style.width     = pct + '%';
+  document.getElementById('sumTotal').textContent    = total;
+  document.getElementById('sumDesired').textContent  = desired;
+  document.getElementById('sumBought').textContent   = bought;
+  document.getElementById('sumComplete').textContent = complete;
+  document.getElementById('sumPct').textContent      = pct + '%';
+  document.getElementById('sumBar').style.width      = pct + '%';
 }
 
-// ── RENDER TABLE ───────────────────────────────────────────
 function highlight(text) {
   if (!searchTerm) return text;
   const re = new RegExp(`(${searchTerm.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')})`, 'gi');
-  return text.replace(re, '<mark style="background:#ffe8b0;border-radius:3px;padding:0 2px;">$1</mark>');
+  return text.replace(re, '<mark style="background:#e0f2fe;color:var(--warm-brown);border-radius:4px;padding:0 2px;">$1</mark>');
 }
 
 function renderTable(items) {
   const tbody = document.getElementById('tableBody');
   if (!items.length) {
-    tbody.innerHTML = `<tr><td colspan="7">
+    tbody.innerHTML = `<tr><td colspan="3">
       <div class="empty-state">
-        <div style="font-size:3rem;margin-bottom:12px;">🔍</div>
-        <p style="font-size:1rem;font-weight:500;">Nenhum item encontrado</p>
-        <p style="font-size:0.85rem;margin-top:6px;">Tente outro termo ou categoria</p>
+        <div style="font-size:2rem;margin-bottom:12px;">🔍</div>
+        <p style="font-size:0.95rem;font-weight:500;">Nenhum item encontrado</p>
       </div></td></tr>`;
     return;
   }
   tbody.innerHTML = items.map((item, i) => {
-    const discount   = item.oldPrice ? Math.round((1 - item.price / item.oldPrice) * 100) : null;
-    const priceStr   = item.price.toLocaleString('pt-BR', { style:'currency', currency:'BRL' });
-    const oldPriceStr= item.oldPrice ? item.oldPrice.toLocaleString('pt-BR',{ style:'currency', currency:'BRL'}) : null;
-    const prio       = priorityLabel[item.priority];
-    const stat       = statusLabel[item.status];
-    const q          = getQty(item.id);
-    const desired    = Math.max(q.desired || 1, 1);
-    const bought     = Math.min(q.bought  || 0, desired);
+    const id         = item._id || item.id;
+    const name       = item.detailedNomenclature || '';
+    const mainImg    = (item.images || []).find(img => img.mainImage) || (item.images || [])[0];
+    const imageUrl   = mainImg ? mainImg.url : null;
+    const storeUrl   = item.link || '#';
+    const desired    = Math.max(item.wishedQuantity || 1, 1);
+    const bought     = Math.min(item.boughtQuantity || 0, desired);
     const pct        = Math.round((bought / desired) * 100);
     const isComplete = bought >= desired;
-    const barColor   = isComplete
-      ? 'linear-gradient(90deg,#27ae60,#2ecc71)'
-      : pct >= 50
-        ? 'linear-gradient(90deg,#e67e22,#f39c12)'
-        : 'linear-gradient(90deg,#c0392b,#e74c3c)';
+    const barColor   = isComplete ? 'var(--green)' : 'var(--blush)';
+    const safeUrl    = storeUrl.replace(/'/g, '%27');
 
     return `
-    <tr id="row-${item.id}" style="animation-delay:${i*0.04}s" class="${isComplete?'row-complete':''}">
-      <!-- Produto -->
+    <tr id="row-${id}" class="${isComplete?'row-complete':''}">
       <td>
-        <div style="display:flex;align-items:center;gap:11px;">
-          <div class="product-thumb">${item.emoji}</div>
+        <div style="display:flex;align-items:center;gap:16px;">
+          <div class="product-thumb">
+            ${imageUrl
+              ? `<img src="${imageUrl}" alt="" loading="lazy" />`
+              : '🛒'}
+          </div>
           <div>
-            <div style="font-weight:500;font-size:0.9rem;">${highlight(item.name)}</div>
-            <div style="font-size:0.76rem;color:var(--muted);margin-top:2px;">${highlight(item.description)}</div>
-            ${item.notes?`<div style="font-size:0.7rem;color:#b0a090;margin-top:2px;font-style:italic;">${item.notes}</div>`:''}
+            <div style="font-weight:500;font-size:0.95rem;color:var(--text-main);line-height:1.4;">${highlight(name)}</div>
+            <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">Ref: ${id}</div>
           </div>
         </div>
       </td>
-      <!-- Categoria -->
-      <td class="hide-mobile">
-        <span style="font-size:0.79rem;color:var(--muted);">${highlight(item.category)}</span>
-      </td>
-      <!-- Preço -->
-      <td class="text-right price-cell">
-        ${priceStr}
-        ${discount?`<span class="discount-tag">-${discount}%</span>`:''}
-        ${oldPriceStr?`<br><span class="price-old">${oldPriceStr}</span>`:''}
-      </td>
-      <!-- Quantidades -->
       <td class="qty-cell">
         <div class="qty-wrap">
-          <!-- Desejado -->
           <div class="qty-row">
             <span class="qty-label">🎯 Desejado</span>
             <div class="stepper">
-              <button onclick="changeQty(${item.id},'desired',-1)" title="Diminuir">−</button>
-              <input  id="desired-${item.id}" type="number" min="0" value="${q.desired||1}"
-                      onchange="inputQty(${item.id},'desired',this.value)"
+              <button onclick="changeQty('${id}','desired',-1)" title="Diminuir">−</button>
+              <input  id="desired-${id}" type="number" min="0" value="${item.wishedQuantity||1}"
+                      onchange="inputQty('${id}','desired',this.value)"
                       onclick="event.stopPropagation()" />
-              <button onclick="changeQty(${item.id},'desired',1)"  title="Aumentar">+</button>
+              <button onclick="changeQty('${id}','desired',1)"  title="Aumentar">+</button>
             </div>
           </div>
-          <!-- Comprado -->
           <div class="qty-row">
             <span class="qty-label">✅ Comprado</span>
             <div class="stepper">
-              <button onclick="changeQty(${item.id},'bought',-1)"  title="Diminuir">−</button>
-              <input  id="bought-${item.id}"  type="number" min="0" value="${q.bought||0}"
-                      onchange="inputQty(${item.id},'bought',this.value)"
+              <button onclick="changeQty('${id}','bought',-1)"  title="Diminuir">−</button>
+              <input  id="bought-${id}"  type="number" min="0" value="${item.boughtQuantity||0}"
+                      onchange="inputQty('${id}','bought',this.value)"
                       onclick="event.stopPropagation()" />
-              <button onclick="changeQty(${item.id},'bought',1)"   title="Aumentar">+</button>
+              <button onclick="changeQty('${id}','bought',1)"   title="Aumentar">+</button>
             </div>
           </div>
-          <!-- Progress -->
           <div class="qty-progress-track">
-            <div id="bar-${item.id}" class="qty-progress-fill" style="width:${pct}%;background:${barColor};"></div>
+            <div id="bar-${id}" class="qty-progress-fill" style="width:${pct}%;background:${barColor};"></div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;">
-            <span id="pct-${item.id}" style="font-size:0.68rem;color:var(--muted);">${pct}%</span>
-            <span id="complete-${item.id}" class="complete-check" style="display:${isComplete?'inline-flex':'none'}">
-              ✓ Completo!
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px;">
+            <span id="pct-${id}" style="font-size:0.7rem;color:var(--muted);font-weight:500;">${pct}%</span>
+            <span id="complete-${id}" class="complete-check" style="display:${isComplete?'inline-flex':'none'}">
+              ✓ Pronto
             </span>
           </div>
         </div>
       </td>
-      <!-- Prioridade -->
-      <td class="text-center hide-mobile">
-        <span class="badge ${prio.cls}">${prio.label}</span>
-      </td>
-      <!-- Status -->
-      <td class="text-center hide-mobile">
-        <div style="display:flex;align-items:center;justify-content:center;gap:6px;">
-          <span class="status-dot ${stat.cls}"></span>
-          <span style="font-size:0.77rem;color:var(--muted)">${stat.label}</span>
-        </div>
-      </td>
-      <!-- CTA -->
       <td class="text-center">
-        <div style="display:flex;flex-direction:column;align-items:center;gap:3px;">
-          <span class="row-arrow" onclick="goToStore('${item.url}','${item.store}')" title="Ir para ${item.store}">→</span>
-          <span style="font-size:0.67rem;color:var(--muted);margin-top:2px;">${highlight(item.store)}</span>
+        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <span class="row-arrow" onclick="goToStore('${safeUrl}','Panvel')" title="Ir para Panvel">→</span>
+          <span style="font-size:0.7rem;color:var(--muted);font-weight:500;">Panvel</span>
         </div>
       </td>
     </tr>`;
   }).join('');
 
-  // stop click propagation on all stepper buttons/inputs so they don't trigger row click
   document.querySelectorAll('.stepper button, .stepper input').forEach(el => {
     el.addEventListener('click', e => e.stopPropagation());
   });
@@ -749,10 +683,10 @@ function showToast(msg) {
   setTimeout(() => t.classList.remove('show'), 2200);
 }
 
-// Init
 document.getElementById('lastUpdated').textContent =
-  'Última atualização: ' + new Date().toLocaleDateString('pt-BR',{day:'2-digit',month:'long',year:'numeric'});
-filterAndRender();
+  'Última atualização: ' + new Date().toLocaleDateString('pt-BR', { day:'2-digit', month:'long', year:'numeric' });
+
+loadItems();
 </script>
 </body>
 </html>

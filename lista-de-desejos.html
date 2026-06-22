@@ -12,8 +12,8 @@
       --text-main: #0f172a;
       --warm-brown: #002d62; /* Azul Marinho Profundo */
       --blush: #0091ff; /* Azul Fluido / Destaque */
-      --muted: #64748b; /* Cinza azulado para textos secundários */
-      --border: #e2e8f0; /* Linhas finas e limpas */
+      --muted: #64748b; /* Cinza secundário */
+      --border: #e2e8f0; /* Linhas finas */
       --green: #10b981;
       --green-bg: #ecfdf5;
     }
@@ -59,63 +59,64 @@
       color: white;
       border-color: var(--warm-brown);
     }
-    .table-container {
-      background: white;
-      border-radius: 16px;
-      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.03);
-      overflow: hidden;
-      border: 1px solid var(--border);
+    
+    /* Grid de Cards Modificado */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 24px;
     }
-    .tbl-header {
+    
+    .product-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15, 23, 42, 0.02);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+    
+    /* Destaque Nobre para a Imagem */
+    .product-image-wrapper {
+      width: 100%;
+      height: 240px;
       background: #f8fafc;
       border-bottom: 1px solid var(--border);
-    }
-    .tbl-header th {
-      font-family: 'DM Sans', sans-serif;
-      font-weight: 600;
-      font-size: 0.75rem;
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      color: var(--muted);
-      padding: 16px 20px;
-      white-space: nowrap;
-      cursor: pointer;
-      user-select: none;
-      transition: color 0.2s;
-    }
-    .tbl-header th:hover { color: var(--warm-brown); }
-    .tbl-header th.sorted { color: var(--blush); }
-    .sort-icon { font-size: 0.65rem; opacity: 0.6; }
-    
-    tbody tr {
-      border-bottom: 1px solid var(--border);
-      transition: background 0.15s;
-    }
-    tbody tr:last-child { border-bottom: none; }
-    tbody tr:hover { background: #fdfefe; }
-    tbody td { padding: 20px; vertical-align: middle; }
-    
-    .product-thumb {
-      width: 88px;
-      height: 88px;
-      border-radius: 12px;
-      background: #f1f5f9;
-      border: 1px solid var(--border);
-      font-size: 2rem;
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
+      font-size: 3rem;
       overflow: hidden;
     }
-    .product-thumb img {
+    .product-image-wrapper img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain; /* Mantém a proporção do produto sem cortar */
+      padding: 16px;
+      transition: transform 0.3s ease;
+    }
+    .product-card:hover .product-image-wrapper img {
+      transform: scale(1.03);
+    }
+    
+    .product-info {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
     }
     
     .row-arrow {
-      width: 36px; height: 36px;
+      width: 40px; height: 40px;
       border-radius: 50%;
       background: #f1f5f9;
       border: 1px solid var(--border);
@@ -124,41 +125,41 @@
       justify-content: center;
       transition: all 0.2s;
       color: var(--muted);
-      font-size: 1rem;
+      font-size: 1.1rem;
       cursor: pointer;
     }
     .row-arrow:hover {
       background: var(--warm-brown);
       color: white;
       border-color: var(--warm-brown);
-      transform: translateX(3px);
+      transform: scale(1.05);
     }
-    .empty-state { padding: 80px 20px; text-align: center; color: var(--muted); }
+    
     .footer-note {
       font-size: 0.78rem;
       color: var(--muted);
       border-top: 1px solid var(--border);
       padding: 16px 20px;
-      background: #f8fafc;
+      background: white;
+      border-radius: 16px;
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 8px;
-    }
-    @media (max-width: 768px) {
-      .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-      .hide-mobile { display: none !important; }
-      tbody td { padding: 14px 16px; }
-      .product-thumb { width: 64px; height: 64px; font-size: 1.5rem; }
+      margin-top: 24px;
     }
 
-    /* ── QUANTITY CELL ── */
-    .qty-cell { min-width: 160px; }
+    /* ── QUANTITY CONTROLS ── */
     .qty-wrap {
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
     }
     .qty-row {
       display: flex;
@@ -175,7 +176,7 @@
       border: 1px solid var(--border);
       border-radius: 6px;
       overflow: hidden;
-      background: #f8fafc;
+      background: white;
     }
     .stepper button {
       width: 28px; height: 28px;
@@ -189,7 +190,7 @@
       justify-content: center;
       transition: background 0.15s;
     }
-    .stepper button:hover { background: #e2e8f0; color: var(--text-main); }
+    .stepper button:hover { background: #f1f5f9; color: var(--text-main); }
     .stepper input {
       width: 34px;
       text-align: center;
@@ -205,12 +206,10 @@
       background: white;
       outline: none;
     }
-    .stepper input::-webkit-inner-spin-button,
-    .stepper input::-webkit-outer-spin-button { -webkit-appearance: none; }
     
     .qty-progress-track {
-      height: 4px;
-      background: #f1f5f9;
+      height: 5px;
+      background: #e2e8f0;
       border-radius: 999px;
       overflow: hidden;
       margin-top: 2px;
@@ -221,7 +220,9 @@
       transition: width 0.4s ease;
     }
     
-    tr.row-complete { background: #f8fafc; opacity: 0.85; }
+    .product-card.card-complete {
+      border-color: var(--green);
+    }
     .complete-check {
       display: inline-flex;
       align-items: center;
@@ -276,7 +277,6 @@
       font-size: 0.7rem;
       color: var(--muted);
       text-transform: uppercase;
-      key-spacing: 0.05em;
       margin-top: 4px;
       font-weight: 500;
     }
@@ -302,6 +302,9 @@
       background: var(--blush);
       transition: width 0.5s ease;
     }
+    @media (max-width: 768px) {
+      .hide-mobile { display: none !important; }
+    }
   </style>
 </head>
 <body>
@@ -314,7 +317,7 @@
     Minha Lista de Desejos
   </h1>
   <p class="text-sm mt-3 mb-8" style="color:rgba(255,255,255,0.65);">
-    Clique na seta para visitar a loja · Registre quantidades desejadas e já compradas ✨
+    Registre as quantidades desejadas e clique na seta para visitar o produto ✨
   </p>
   <div class="search-wrapper max-w-md mx-auto relative">
     <span class="absolute left-4 top-1/2 -translate-y-1/2 text-white opacity-40">🔍</span>
@@ -357,29 +360,18 @@
     </div>
   </div>
 
-  <div class="flex justify-end mb-4">
+  <div class="flex justify-between items-center mb-4">
+    <button onclick="sortBy('name')" class="chip text-xs font-semibold" id="th-name">Ordenar por Nome ↑↓</button>
     <div class="text-sm font-medium" style="color:var(--muted)">
       <span id="itemCount">0</span> itens encontrados
     </div>
   </div>
 
-  <div class="table-container">
-    <div class="table-scroll">
-      <table class="w-full" style="min-width:480px; border-collapse:collapse;">
-        <thead class="tbl-header">
-          <tr>
-            <th onclick="sortBy('name')" class="text-left" id="th-name">Produto <span class="sort-icon">↕</span></th>
-            <th class="text-center" style="cursor:default;">Quantidades</th>
-            <th class="text-center" style="cursor:default;">Loja</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
-    </div>
-    <div class="footer-note">
-      <span class="font-medium">💡 Use os contadores para registrar as quantidades</span>
-      <span id="lastUpdated" style="color:var(--muted)">Última atualização: hoje</span>
-    </div>
+  <div class="cards-grid" id="cardsContainer"></div>
+
+  <div class="footer-note">
+    <span class="font-medium">💡 Use os contadores para registrar as quantidades</span>
+    <span id="lastUpdated" style="color:var(--muted)">Última atualização: hoje</span>
   </div>
 
   <div id="pagination" class="flex items-center justify-center gap-3 mt-6" style="color:var(--muted);font-size:0.85rem;">
@@ -416,11 +408,11 @@ async function apiPatch(path, body) {
 
 async function loadItems(page = 1) {
   try {
-    document.getElementById('tableBody').innerHTML = `<tr><td colspan="3">
-      <div class="empty-state">
+    document.getElementById('cardsContainer').innerHTML = `
+      <div class="col-span-full text-center py-12">
         <div style="font-size:2rem;margin-bottom:12px;">⏳</div>
-        <p style="font-size:0.95rem;font-weight:500;">Carregando itens...</p>
-      </div></td></tr>`;
+        <p style="font-size:0.95rem;font-weight:500;color:var(--muted)">Carregando itens...</p>
+      </div>`;
 
     const data = await apiGet(`/api/items?page=${page}&limit=${PAGE_SIZE}`);
     wishlist    = data.items;
@@ -431,11 +423,11 @@ async function loadItems(page = 1) {
     renderPagination();
   } catch (err) {
     console.error('Erro ao carregar itens:', err);
-    document.getElementById('tableBody').innerHTML = `<tr><td colspan="3">
-      <div class="empty-state">
+    document.getElementById('cardsContainer').innerHTML = `
+      <div class="col-span-full text-center py-12">
         <div style="font-size:2rem;margin-bottom:12px;">⚠️</div>
-        <p style="font-size:0.95rem;font-weight:500;">Erro ao carregar itens da lista</p>
-      </div></td></tr>`;
+        <p style="font-size:0.95rem;font-weight:500;color:var(--muted)">Erro ao carregar itens da lista</p>
+      </div>`;
   }
 }
 
@@ -454,9 +446,6 @@ function renderPagination() {
 
 function sortBy(key) {
   currentSort.key === key ? (currentSort.dir *= -1) : (currentSort.key = key, currentSort.dir = 1);
-  document.querySelectorAll('.tbl-header th').forEach(t => t.classList.remove('sorted'));
-  const el = document.getElementById('th-' + key);
-  if (el) el.classList.add('sorted');
   filterAndRender();
 }
 
@@ -472,7 +461,7 @@ function filterAndRender() {
     );
   }
   document.getElementById('itemCount').textContent = items.length;
-  renderTable(items);
+  renderCards(items);
   updateSummary();
 }
 
@@ -510,7 +499,7 @@ function changeQty(id, field, delta) {
     item.boughtQuantity = newVal;
     persistQty(id, undefined, newVal);
   }
-  refreshRow(id);
+  refreshCard(id);
   updateSummary();
 }
 
@@ -533,11 +522,11 @@ function inputQty(id, field, val) {
     item.boughtQuantity = Math.min(num, item.wishedQuantity || 1);
     persistQty(id, undefined, item.boughtQuantity);
   }
-  refreshRow(id);
+  refreshCard(id);
   updateSummary();
 }
 
-function refreshRow(id) {
+function refreshCard(id) {
   const item = getItemById(id);
   if (!item) return;
   const desired    = Math.max(item.wishedQuantity || 1, 1);
@@ -554,12 +543,12 @@ function refreshRow(id) {
   if (pctLabel) pctLabel.textContent = pct + '%';
   const badge = document.getElementById(`complete-${id}`);
   if (badge) badge.style.display = isComplete ? 'inline-flex' : 'none';
-  const row = document.getElementById(`row-${id}`);
-  if (row) row.classList.toggle('row-complete', isComplete);
+  const card = document.getElementById(`card-${id}`);
+  if (card) card.classList.toggle('card-complete', isComplete);
   const di = document.getElementById(`desired-${id}`);
   const bi = document.getElementById(`bought-${id}`);
-  if (di) di.value = item.wishedQuantity || 1;
-  if (bi) bi.value = item.boughtQuantity || 0;
+  if (di) di.value = desired;
+  if (bi) bi.value = bought;
 }
 
 function updateSummary() {
@@ -587,17 +576,17 @@ function highlight(text) {
   return text.replace(re, '<mark style="background:#e0f2fe;color:var(--warm-brown);border-radius:4px;padding:0 2px;">$1</mark>');
 }
 
-function renderTable(items) {
-  const tbody = document.getElementById('tableBody');
+function renderCards(items) {
+  const container = document.getElementById('cardsContainer');
   if (!items.length) {
-    tbody.innerHTML = `<tr><td colspan="3">
-      <div class="empty-state">
+    container.innerHTML = `
+      <div class="col-span-full text-center py-12">
         <div style="font-size:2rem;margin-bottom:12px;">🔍</div>
-        <p style="font-size:0.95rem;font-weight:500;">Nenhum item encontrado</p>
-      </div></td></tr>`;
+        <p style="font-size:0.95rem;font-weight:500;color:var(--muted)">Nenhum item encontrado</p>
+      </div>`;
     return;
   }
-  tbody.innerHTML = items.map((item, i) => {
+  container.innerHTML = items.map((item) => {
     const id         = item._id || item.id;
     const name       = item.detailedNomenclature || '';
     const mainImg    = (item.images || []).find(img => img.mainImage) || (item.images || [])[0];
@@ -611,65 +600,57 @@ function renderTable(items) {
     const safeUrl    = storeUrl.replace(/'/g, '%27');
 
     return `
-    <tr id="row-${id}" class="${isComplete?'row-complete':''}">
-      <td>
-        <div style="display:flex;align-items:center;gap:16px;">
-          <div class="product-thumb">
-            ${imageUrl
-              ? `<img src="${imageUrl}" alt="" loading="lazy" />`
-              : '🛒'}
+    <div id="card-${id}" class="product-card ${isComplete ? 'card-complete' : ''}">
+      <div class="product-image-wrapper">
+        ${imageUrl
+          ? `<img src="${imageUrl}" alt="" loading="lazy" />`
+          : '🛒'}
+      </div>
+      <div class="product-info">
+        <div class="space-y-1">
+          <div style="font-weight:500;font-size:1rem;color:var(--text-main);line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;">
+            ${highlight(name)}
           </div>
-          <div>
-            <div style="font-weight:500;font-size:0.95rem;color:var(--text-main);line-height:1.4;">${highlight(name)}</div>
-            <div style="font-size:0.75rem;color:var(--muted);margin-top:4px;">Ref: ${id}</div>
-          </div>
+          <div style="font-size:0.75rem;color:var(--muted);">Ref: ${id}</div>
         </div>
-      </td>
-      <td class="qty-cell">
+
         <div class="qty-wrap">
           <div class="qty-row">
             <span class="qty-label">🎯 Desejado</span>
             <div class="stepper">
-              <button onclick="changeQty('${id}','desired',-1)" title="Diminuir">−</button>
-              <input  id="desired-${id}" type="number" min="0" value="${item.wishedQuantity||1}"
-                      onchange="inputQty('${id}','desired',this.value)"
-                      onclick="event.stopPropagation()" />
-              <button onclick="changeQty('${id}','desired',1)"  title="Aumentar">+</button>
+              <button onclick="changeQty('${id}','desired',-1)">−</button>
+              <input  id="desired-${id}" type="number" min="0" value="${desired}"
+                      onchange="inputQty('${id}','desired',this.value)" />
+              <button onclick="changeQty('${id}','desired',1)">+</button>
             </div>
           </div>
           <div class="qty-row">
             <span class="qty-label">✅ Comprado</span>
             <div class="stepper">
-              <button onclick="changeQty('${id}','bought',-1)"  title="Diminuir">−</button>
-              <input  id="bought-${id}"  type="number" min="0" value="${item.boughtQuantity||0}"
-                      onchange="inputQty('${id}','bought',this.value)"
-                      onclick="event.stopPropagation()" />
-              <button onclick="changeQty('${id}','bought',1)"   title="Aumentar">+</button>
+              <button onclick="changeQty('${id}','bought',-1)">−</button>
+              <input  id="bought-${id}"  type="number" min="0" value="${bought}"
+                      onchange="inputQty('${id}','bought',this.value)" />
+              <button onclick="changeQty('${id}','bought',1)">+</button>
             </div>
           </div>
           <div class="qty-progress-track">
             <div id="bar-${id}" class="qty-progress-fill" style="width:${pct}%;background:${barColor};"></div>
           </div>
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-top:2px;">
-            <span id="pct-${id}" style="font-size:0.7rem;color:var(--muted);font-weight:500;">${pct}%</span>
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span id="pct-${id}" style="font-size:0.7rem;color:var(--muted);font-weight:600;">${pct}%</span>
             <span id="complete-${id}" class="complete-check" style="display:${isComplete?'inline-flex':'none'}">
               ✓ Pronto
             </span>
           </div>
         </div>
-      </td>
-      <td class="text-center">
-        <div style="display:flex;flex-direction:column;align-items:center;gap:4px;">
-          <span class="row-arrow" onclick="goToStore('${safeUrl}','Panvel')" title="Ir para Panvel">→</span>
-          <span style="font-size:0.7rem;color:var(--muted);font-weight:500;">Panvel</span>
-        </div>
-      </td>
-    </tr>`;
-  }).join('');
 
-  document.querySelectorAll('.stepper button, .stepper input').forEach(el => {
-    el.addEventListener('click', e => e.stopPropagation());
-  });
+        <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+          <span style="font-size:0.75rem;color:var(--muted);font-weight:500;">Loja Panvel</span>
+          <span class="row-arrow" onclick="goToStore('${safeUrl}','Panvel')" title="Ir para Panvel">→</span>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
 }
 
 function goToStore(url, name) {

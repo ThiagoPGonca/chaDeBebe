@@ -482,8 +482,13 @@ async function persistQty(id, wishedQuantity, boughtQuantity) {
 }
 
 function changeQty(id, field, delta) {
-  const item = getItemById(id);
-  if (!item) return;
+  const idNumber = typeof id === 'number' ? id : Number(id);
+  console.log(`changeQty called with id=${idNumber}, field=${field}, delta=${delta}`);
+  const item = getItemById(idNumber);
+  if (!item) {
+    return;
+  }
+    
   if (field === 'desired') {
     const newVal = Math.max(0, (item.wishedQuantity || 1) + delta);
     item.wishedQuantity = newVal;
@@ -494,18 +499,22 @@ function changeQty(id, field, delta) {
       persistQty(id, newVal, undefined);
     }
   } else {
+    console.log('entrou no else', 'boughtQuantity:', item.boughtQuantity, 'wishedQuantity:', item.wishedQuantity);
     const max    = item.wishedQuantity || 1;
     const newVal = Math.min(Math.max(0, (item.boughtQuantity || 0) + delta), max);
     item.boughtQuantity = newVal;
     persistQty(id, undefined, newVal);
   }
-  refreshCard(id);
+  refreshCard(idNumber);
   updateSummary();
 }
 
 function inputQty(id, field, val) {
   const item = getItemById(id);
-  if (!item) return;
+  if (!item) {
+    console.warn(`Item with id ${id} not found in wishlist.`);
+    return;
+  }
   let num = parseInt(val, 10);
   if (isNaN(num) || num < 0) num = 0;
   if (field === 'desired') {
